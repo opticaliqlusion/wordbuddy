@@ -1,0 +1,8 @@
+# Editor / tooling
+.claude/
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db

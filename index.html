@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b8def" />
+  <title>WordBuddy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- ===== Setup screen: ask for the Claude API key ===== -->
+    <section id="setup-screen" class="screen" hidden>
+      <h1 class="logo">📖 WordBuddy</h1>
+      <p class="lede">A grown-up needs to set this up once.</p>
+      <form id="key-form" class="card" autocomplete="off">
+        <label for="api-key">Claude API key</label>
+        <input
+          id="api-key"
+          name="api-key"
+          type="password"
+          inputmode="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="sk-ant-..."
+          aria-describedby="key-help"
+        />
+        <p id="key-help" class="help">
+          Stored encrypted on this device only. It never leaves the browser
+          except to talk to Claude. <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key</a>.
+        </p>
+        <p id="key-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Save &amp; Start</button>
+      </form>
+    </section>
+
+    <!-- ===== Main screen: the big button ===== -->
+    <section id="main-screen" class="screen" hidden>
+      <header class="topbar">
+        <span class="brand">📖 WordBuddy</span>
+        <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+      </header>
+
+      <!-- Microphone permission gate -->
+      <div id="mic-gate" class="mic-gate" hidden>
+        <div class="mic-card">
+          <div class="mic-emoji">🎤</div>
+          <h2 id="mic-title">Let's turn on the microphone</h2>
+          <p id="mic-message">WordBuddy needs to hear you spell your word.</p>
+          <button id="mic-allow-btn" class="primary">Turn on microphone</button>
+          <p id="mic-hint" class="help" hidden></p>
+        </div>
+      </div>
+
+      <!-- The big talk button -->
+      <div id="talk-area" class="talk-area" hidden>
+        <button
+          id="talk-btn"
+          class="talk-btn"
+          aria-label="Hold to spell a word"
+          aria-pressed="false"
+        >
+          <span class="talk-emoji" id="talk-emoji">🦉</span>
+          <span class="talk-label" id="talk-label">Hold&nbsp;&amp;&nbsp;spell</span>
+        </button>
+        <p class="instruction" id="instruction">
+          Hold the button (or hold the <kbd>space</kbd> bar).<br />
+          Wait for the <strong>ding</strong>, then spell your word out loud.
+        </p>
+        <label class="toggle" for="include-def">
+          <input type="checkbox" id="include-def" />
+          <span>Include definition</span>
+        </label>
+      </div>
+
+      <!-- Result card -->
+      <div id="result" class="result" hidden aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <noscript>
+    <p style="text-align:center;padding:2rem;font-family:sans-serif">
+      WordBuddy needs JavaScript to listen and talk.
+    </p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
